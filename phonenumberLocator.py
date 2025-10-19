@@ -1,17 +1,17 @@
-import phonenumbers from phonenumbers 
-import geocoder from phonenumbers 
-import timezone from phonenumbers 
-import carrier
+import phonenumbers
+from phonenumbers import geocoder
+from phonenumbers import timezone
+from phonenumbers import carrier
 
-number = input("Input your phone number with the country code: ")
+number = input("Whats your number: ")
 
-phonenumber = phonenumbers.parse(number)
+phoneNumber = phonenumbers.parse(number)
 
-timezones = timezone.time_zones_for_number(phonenumber)
-print("The timezone is: " + str(timezones))
+location = geocoder.description_for_number(phoneNumber,"en")
+print("Your location is: " + location)
 
-geolocator = geocoder.description_for_number(phonenumber,"en")
-print("The location of this phone is: " + gelocator)
+timeZone = timezone.time_zones_for_number(phoneNumber)
+print("The timezone is: " + str(timeZone))
 
-carrierservice = carrier.name_for_number(phonenumber,"en")
-print("The service provider for this number is: " + carrierservice)
+serviceCarrier = carrier.name_for_number(phoneNumber,"en")
+print("Your carrier is: " + serviceCarrier)
